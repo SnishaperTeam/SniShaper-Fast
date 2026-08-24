@@ -1,110 +1,33 @@
-# Build outputs
-build/bin/
+```
+# PowerShell build artifacts
+build/
+dist/
 *.exe
-!proxy/usque.exe
-*.dll
 *.msi
-*.syso
-!snishaper.syso
+*.zip
+*.tar
+*.gz
 
-# Go cache / temp
-.gocache/
-*.test
-
-# Frontend deps and build artifacts
+# Dependencies
 node_modules/
-frontend/node_modules/
-frontend/dist/
-frontend/dist_old/
-frontend/dist_old2/
-frontend/dist_old3/
-frontend/wailsjs/
+venv/
+.venv/
 
-# Runtime generated data
-warp/config.json
-build/bin/warp/config.json
-# Go code - keep these files
-!cert/cert.go
-!cert/exec_windows.go
-
-# Runtime generated certificates
-cert/*.crt
-cert/*.key
-cert/*.pem
+# Logs and temp files
 *.log
-snishaper-logs-*.txt
-frontend/build_errors.txt
-/config.json
-diag_report_*.json
+*.tmp
+*.swp
 
-# Runtime tokens and cache
-core_rpc_token
-rules/gfwlist_cache.txt
+# Environment
+.env
+.env.local
+*.env.*
 
-# Package certificates (never commit keys/certs)
-pkg/certmanager/*.crt
-pkg/certmanager/*.key
-pkg/certmanager/*.pem
-
-# Local temp / backups
-temp/
-.freebuff/
-*.bak
-*.bak.*
-rules/*.bak*
-rules/*.generated.json
-rules/*.manual.json
-rules/*.rejected.json
-rules/*.v2.json
-
-# OS / editor
-.DS_Store
-Thumbs.db
+# Editors
 .vscode/
 .idea/
-.mimocode/
 
-# Custom ignores
-echproxy/
-doc/
-shaper-next/
-snishaper.zip
-Apppackage/
-blindtls-vercel/
-
-# Custom ignores - added for mitmverify and cmd
-mitmverify.exe
-mitmverify-report.json
-cmd/
-cmd/h3check/
-cmd/quic-poc/
-WinDivert.dll
-WinDivert64.sys
-WinDivert32.sys
-WinDivert*.sys
-third_party/windivert-cache/
-wiki_repo/
-
-snishaper
-build_output/
-
-sniproxy-tls-rf/
-
-# Core / TUN runtime data
-runtime/
-core/mihomo/
-config/system_proxy_owner.json
-build/bin/markers/
-/.workbuddy/
-
-.history/
-docs/
-.opencode/
-
-AGENTS.md
-
-# Development certificate
-devcert.pfx
-
-# refactor backups
-reference/
+# OS generated files
+.DS_Store
+Thumbs.db
+```

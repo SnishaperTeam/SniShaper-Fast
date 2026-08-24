@@ -1,15 +1,18 @@
 param(
+    [Parameter(Position = 0, Mandatory = $false)]
     [string[]]$Build,
 
+    [Parameter(Position = 1)]
     [ValidateSet("en", "cn", "ru")]
-    [string]$Lang,
+    [string]$Lang = "en",
 
+    [Parameter(Position = 2)]
     [ValidateSet("x64", "amd64", "arm64", "x86", "386")]
-    [string]$Arch,
+    [string]$Arch = "x64",
 
     [switch]$InstallDeps,
 
-    [switch]$BuildMsix,
+    [switch]$CreateMsix,
 
     [switch]$SkipSign,
 
@@ -19,6 +22,11 @@ param(
 
     [switch]$Silent
 )
+
+# Handle alias: -BuildMsix -> -CreateMsix
+if ($PSBoundParameters.ContainsKey('BuildMsix')) {
+    $CreateMsix = $true
+}
 
 # --- Normalize target architecture ---
 # x86 仅构建 Windows；Linux（含 CLI）与 Darwin 不构建 x86
