@@ -29,6 +29,9 @@ func (a *App) verifyUpdateAssetDigest(localPath string) error {
 	if name == "." || name == "/" || name == "" {
 		return fmt.Errorf("invalid update asset path")
 	}
+	if strings.Contains(name, "'") {
+		return fmt.Errorf("unsupported update asset name")
+	}
 
 	expected, err := fetchTrustedUpdateDigest(name)
 	if err != nil {
