@@ -11,14 +11,18 @@ import (
 	"syscall"
 )
 
-// installUpdateAsset dispatches installation of a downloaded update asset
-// based on its file type (Windows-specific formats).
 func (a *App) installUpdateAsset(localPath string) error {
 	lower := strings.ToLower(localPath)
 	switch {
 	case strings.HasSuffix(lower, ".exe"):
+		if err := a.verifyUpdateAssetDigest(localPath); err != nil {
+			return fmt.Errorf("update verification failed: %w", err)
+		}
 		return a.launchInstaller(localPath)
 	case strings.HasSuffix(lower, ".7z"):
+		if err := a.verifyUpdateAssetDigest(localPath); err != nil {
+			return fmt.Errorf("update verification failed: %w", err)
+		}
 		return a.installSevenZ(localPath)
 	default:
 		return fmt.Errorf("unsupported update file type: %s", localPath)
@@ -32,9 +36,7 @@ func (a *App) launchInstaller(localPath string) error {
 	if err := cmd.Start(); err != nil {
 		return fmt.Errorf("failed to start installer: %v", err)
 	}
-	go func() {
-		_ = cmd.Wait()
-	}()
+	go func() { _ = cmd.Wait() }()
 	return nil
 }
 
@@ -59,18 +61,12 @@ func (a *App) installSevenZ(localPath string) error {
 	if err := os.WriteFile(script, bom, 0644); err != nil {
 		return err
 	}
-	// 用 cmd /c start 启动：让 pwsh 拥有独立的新控制台窗口
-	// （直接 exec 启动会继承 GUI 父进程的无效 std 句柄，新窗口收不到输出）
 	launcher := exec.Command("cmd", "/c", "start", "SniShaper 更新", "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script)
-	launcher.SysProcAttr = &syscall.SysProcAttr{
-		CreationFlags: syscall.CREATE_NEW_PROCESS_GROUP,
-	}
+	launcher.SysProcAttr = &syscall.SysProcAttr{CreationFlags: syscall.CREATE_NEW_PROCESS_GROUP}
 	if err := launcher.Start(); err != nil {
 		return fmt.Errorf("failed to launch updater script: %v", err)
 	}
-	go func() {
-		_ = launcher.Wait()
-	}()
+	go func() { _ = launcher.Wait() }()
 	a.appendLog("[update] 7z update script launched (pwsh, visible window)")
 	return nil
 }
